@@ -112,7 +112,7 @@ static constexpr U_mm fsensorUnloadCheckDistance = 40.0_mm;
 static constexpr AxisConfig pulley = {
     .dirOn = false,
     .mRes = MRes_8,
-    .iRun = 13, /// 230mA
+    .iRun = 49, /// 810mA
     .iHold = 0, /// 17mA in SpreadCycle, freewheel in StealthChop
     .stealth = false,
     .stepsPerUnit = (200 * 8 / 19.147274),
@@ -127,10 +127,10 @@ static constexpr PulleyLimits pulleyLimits = {
     .accel = 800.0_mm_s2,
 };
 
-static constexpr U_mm_s pulleyUnloadFeedrate = 95._mm_s;
+static constexpr U_mm_s pulleyUnloadFeedrate = 60._mm_s;
 /// 120mm_s is too much, the printer cannot send the status of fsensor that fast
 /// and false fsensor_not_triggered errors start to occur
-static constexpr U_mm_s pulleyLoadFeedrate = 95._mm_s;
+static constexpr U_mm_s pulleyLoadFeedrate = 60._mm_s;
 static constexpr U_mm_s pulleySlowFeedrate = 20._mm_s;
 /// End: Pulley axis configuration
 
@@ -143,7 +143,7 @@ static constexpr AxisConfig selector = {
     .stealth = false,
     .stepsPerUnit = (200 * 8 / 8.),
     .stepsPerUnitReciprocal = 1 / ((200 * 8 / 8.)),
-    .sg_thrs = 3,
+    .sg_thrs = 1,
 };
 
 static constexpr uint8_t selectorCutIRun = 40; ///< 660mA
@@ -190,11 +190,11 @@ static constexpr AxisConfig idler = {
     .dirOn = true,
     .mRes = MRes_16,
     .iRun = 31, /// 530mA
-    .iHold = 5, /// 99mA - parked current
+    .iHold = 55, /// 900mA - parked current
     .stealth = false,
     .stepsPerUnit = (200 * 16 / 360.),
     .stepsPerUnitReciprocal = 1 / ((200 * 16 / 360.)),
-    .sg_thrs = 7,
+    .sg_thrs = 2,
 };
 
 /// Idler motion limits
